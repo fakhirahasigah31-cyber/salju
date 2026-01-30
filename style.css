@@ -1,0 +1,75 @@
+/* mengatur tampilan dasar halaman*/
+body{
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%) !important;
+    font-family: 'Quicksand', sans-serif !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1,p,button,input{
+    font-family: 'Quicksand', sans-serif !important;
+}
+
+/* mengatur kotak kartu (div class="card)*/
+.card {
+    background: whitesmoke;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0,1);
+    text-align: center;
+    width: 350px;
+}
+
+h1 {
+    font-size: 26px;
+    color: #333; /* warna abu gelap biar elegant*/
+    font-weight: 700;
+}
+
+p{
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    line-height: 1,6;
+}
+
+/*mengatur kotak input*/
+input{
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #a1c4fd
+}
+
+/* mengatur tombol agar keren */
+button {
+    background-color: #4facfe;
+    color: ivory;
+    border: none;
+    padding: 12px 25px; /*angkanya digedein dikit biar tombolnya lebih gemuk*/
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px; /* biar ada jarak sama kotak input di atasnya */
+}
+
+button:hover{
+    background-color: #00f2fe;
+    transform: scale(1.05); /* tombol membesar dikit pas di sentuh*/
+}
+
+#hasil {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #4facfe;
+}

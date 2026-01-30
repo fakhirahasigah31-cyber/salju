@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html> 
+<head>
+    <title>Belajar HTML</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/magic-snowflakes/dist/snowflakes.min.js"></script>
+</head>
+<body>
+    <div class="card">
+    <h1> ALOOO ABANGGG 👋😃</h1>
+    <p>
+        selamat datang diwebsitenya tuan putri hehe,
+         tbh nd tau apa mau se ketik ini kah mauja kasi liat ki little web ku wle. okesih ini doang tulis mki namata dibawah trus klik deh👇
+    </p>
+
+    <audio id="beep">
+        <source src="https://action.google.com/sound/v1/alarms/beep_short.ogg" type="audio/ogg">
+    </audio>
+
+    <input 
+    type="text"
+    id="nama"
+    placeholder="tulis namamu disini">
+    <br><br>
+
+    <button id="btn" onclick="sapaAku()">klik aku</button>
+
+    <p id="hasil"></p>
+</div>
+
+<script src="https://unpkg.com/magic-snowflakes/dist/snowflakes.min.js"></script>
+
+    <script>
+        let salju = null;
+
+        function bunyibeep() {
+           // membuat "mesin" suara di dalam browser
+           const audioCtx = new (window.AudioContext || window.webitAudioContect) ();
+           const oscillator = audioCtx.createOscillator();
+           const gainNode = audioCtx.createGain();
+
+           oscillator.type= "sine"; //bunyi beep lembut
+           oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); //tinggi nada
+
+           //mengatur volume agar tidak terlalu pecah
+           gainNode.gain.setValueAtTime (0.1, audioCtx.currentTime);
+           gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+
+           oscillator.connect(gainNode);
+           gainNode.connect(audioCtx.destination);
+
+           oscillator.start();
+           oscillator.stop(audioCtx.currentTime+0.2); //bunyi cuma 0,2 detik
+        }
+
+        function sapaAku () {
+            let nama = document.getElementById("nama").value;
+
+            if (nama === "") {
+                alert ("namanya jangan kosong");
+                return;
+            }
+
+            //jalankan mesin suara
+            bunyibeep();
+
+            alert("hai " + nama + " semangat kuliahnyaa, jangan merokok terus nah dan jangan nakal di pakist oke? mwaaa 😙");
+
+            if (salju === null) {
+                salju = new Snowflakes ({
+                    color: "#fff",
+                    count: 50
+                });
+            }
+
+            let hasil = document.getElementById("hasil");
+            hasil.innerText = "oke sekian terimkasih, " + nama + " 🤍 ";
+        }
+        
+    </script>
+<script src="https://unpkg.com/magic-snowflakes/dist/snowflakes.min.js"></script>
+</body>
+</html>
